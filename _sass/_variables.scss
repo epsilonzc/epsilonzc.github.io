@@ -1,47 +1,28 @@
 /*******************************************************************************
  * Variables used throughout the theme.
- * To adjust anything, simply edit the variables below and rebuild the theme.
  ******************************************************************************/
 
-// Colors - Refined academic palette
+// Colors
 $red-color: #e74c3c !default;
-$red-color-dark: #c0392b !default;
 $orange-color: #e67e22 !default;
-$blue-color: #2980b9 !default;
-$blue-color-dark: #1a5276 !default;
+$blue-color: #3b82f6 !default;
 $cyan-color: #3498db !default;
-$light-cyan-color: lighten($cyan-color, 25%);
 $green-color: #27ae60 !default;
-$green-color-lime: #a8e6cf !default;
-$green-color-dark: #1e8449 !default;
-$green-color-light: #d5f5e3 !default;
-$green-color-bright: #2ecc71 !default;
-// Academic teal - sophisticated and professional
-$purple-color: #0077b6 !default;
-$light-purple-color: lighten($purple-color, 35%);
-$pink-color: #e91e63 !default;
-$pink-color-light: #fce4ec !default;
-$yellow-color: #f39c12 !default;
+$purple-color: #3b82f6 !default;
 
-// Refined grey palette
-$grey-color: #6c757d !default;
-$grey-color-light: #f8f9fa;
-$grey-color-dark: #1a1a2e;
-$grey-900: #121212;
+// Grey palette
+$grey-color: #6b7280 !default;
+$grey-color-light: #f3f4f6 !default;
+$grey-color-dark: #374151 !default;
 
 $white-color: #ffffff !default;
-$black-color: #2c3e50 !default;
+$black-color: #333333 !default;
 
-// Theme colors
-$code-bg-color-light: rgba($purple-color, 0.06);
+// Code background
+$code-bg-color-light: #f3f4f6;
 $code-bg-color-dark: #1e2329 !default;
 
 // Font awesome location
 $fa-font-path: "../webfonts";
 
-// Additional design tokens
-$border-radius-base: 8px;
-$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-$shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
-$shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
-$transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+// No rounded corners, no shadows for classic style

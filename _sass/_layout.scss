@@ -1,53 +1,372 @@
 /******************************************************************************
- * Content
+ * Layout styles for the classic academic theme.
  ******************************************************************************/
 
 body {
-  padding-bottom: 70px;
-  color: var(--global-text-color);
-  background-color: var(--global-bg-color);
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    scroll-margin-top: 66px;
-  }
+  // Reserve room below the page content for the fixed dog-track + footer
+  // stack (~103px) plus some breathing room, so scrolling to the bottom
+  // doesn't tuck the last bit of content behind them.
+  padding-bottom: 80px;
+  overflow-x: hidden;
 }
 
 body.fixed-top-nav {
-  // Add some padding for the nav-bar.
-  padding-top: 56px;
+  padding-top: 0;
 }
 
-body.sticky-bottom-footer {
-  // Remove padding below footer.
-  padding-bottom: 0;
-}
-
+// Container
 .container {
   max-width: $max-content-width;
 }
 
-// Profile
-.profile {
-  img {
+// Hero — full viewport (about page)
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.hero-head { flex-shrink: 0; }
+.hero-foot { flex-shrink: 0; }
+.hero-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 1.5rem 0;
+}
+
+// Two-column layout for about page
+.hero .container-fluid {
+  width: 70%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0;
+  transform: translateY(-3rem);
+}
+.hero .columns {
+  display: flex;
+  gap: 3rem;
+  align-items: stretch;
+  width: 100%;
+}
+.hero .photo-col {
+  flex: 0 0 30%;
+  max-width: 30%;
+  .image-wrap {
     width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+  }
+}
+.hero .content-col {
+  flex: 0 0 70%;
+  max-width: 70%;
+  h1 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #111;
+    margin-top: 0;
+    margin-bottom: 0.25rem;
+  }
+  .subtitle {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 0.85rem;
+    color: var(--global-text-color-light);
+    margin-bottom: 0.15rem;
+    font-weight: 400;
+  }
+  .subtitle-tagline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: #4b5563;
+    margin-bottom: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  p {
+    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .bio-closing {
+    margin-top: 1rem;
+    margin-bottom: 0;
+    color: #6b7280;
+    font-size: 0.85rem;
+    i { margin-right: 0.3rem; }
+    + .bio-closing { margin-top: 0.1rem; }
+  }
+  h3 {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #111;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
   }
 }
 
-// TODO: redefine content layout.
+// Navbar
+header .navbar {
+  padding: 1.25rem 0 !important;
+  border-bottom: 1px solid var(--global-divider-color) !important;
+  background-color: var(--global-bg-color) !important;
+  box-shadow: none !important;
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
+header .navbar-brand {
+  font-weight: 700 !important;
+  font-size: 1.1rem !important;
+  color: #111 !important;
+  text-decoration: none !important;
+  padding: 0 !important;
+  &:hover { color: var(--global-theme-color) !important; text-decoration: none !important; }
+}
+header .navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  a {
+    font-family: 'Inter', -apple-system, sans-serif !important;
+    font-size: 0.85rem !important;
+    color: var(--global-text-color-light) !important;
+    padding: 0.3rem 0.6rem !important;
+    text-transform: none !important;
+    background: none !important;
+    &:hover {
+      color: #111 !important;
+      background-color: var(--global-code-bg-color) !important;
+      text-decoration: none !important;
+    }
+    &.active {
+      color: #111 !important;
+      font-weight: 600 !important;
+    }
+  }
+}
+header .navbar-social {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: 0.5rem;
+  a, span {
+    font-size: 1.15rem !important;
+    padding: 0.25rem !important;
+    color: #9ca3af !important;
+    &:hover { color: #111 !important; background: none !important; }
+  }
+  a .ai { font-size: 1.15rem; vertical-align: baseline; }
+}
 
-/******************************************************************************
- * Publications
- ******************************************************************************/
+// Footer
+footer.fixed-bottom {
+  border-top: 1px solid var(--global-divider-color);
+  padding: 1rem 0;
+  text-align: center;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 0.78rem;
+  color: var(--global-text-color-light);
+  background-color: var(--global-bg-color);
+  a { color: var(--global-text-color-light); }
+  a:hover { color: var(--global-theme-color); }
+}
+footer.sticky-bottom {
+  border-top: 1px solid var(--global-divider-color);
+  padding: 1rem 0;
+  text-align: center;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 0.78rem;
+  color: var(--global-text-color-light);
+}
 
-// TODO: redefine publications layout.
+// Profile (for non-hero about pages)
+.profile {
+  width: 100%;
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--global-divider-color);
+  }
+  .more-info {
+    margin-top: 1rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: var(--global-text-color-light);
+  }
+}
+.profile.float-right { margin-left: 2rem; }
+.profile.float-left { margin-right: 2rem; }
+@media (min-width: 576px) {
+  .profile { width: 30%; }
+}
 
-/*****************************************************************************
-* Projects
-*****************************************************************************/
+// Standard page layout
+.post {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 24px;
+  .post-title {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .post-description {
+    font-size: 0.95rem;
+    color: var(--global-text-color-light);
+    margin-bottom: 2rem;
+  }
+}
 
-// TODO: redefine projects layout.
+// Responsive
+@media (max-width: 768px) {
+  .hero .container-fluid { width: calc(100% - 3rem); transform: none; }
+  .hero-body { align-items: flex-start; padding-top: 2rem; }
+  .hero .columns { flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+  .hero .photo-col { flex: 0 0 auto; width: 160px; max-width: 100%; }
+  .hero .photo-col .image-wrap { aspect-ratio: auto; }
+  .hero .photo-col .image-wrap img { height: auto; }
+  .hero .content-col { flex: 1; max-width: 100%; }
+  .navbar .container { flex-direction: column; align-items: flex-start; }
+}
+
+// Staggered fade-in animation for about page
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero .photo-col {
+  animation: fadeInUp 0.45s ease-out both;
+}
+.hero .content-col h1 {
+  animation: fadeInUp 0.45s ease-out both;
+  animation-delay: 0.05s;
+}
+.hero .content-col .subtitle {
+  animation: fadeInUp 0.45s ease-out both;
+  animation-delay: 0.1s;
+}
+.hero .content-col .subtitle-tagline {
+  animation: fadeInUp 0.45s ease-out both;
+  animation-delay: 0.15s;
+}
+.hero .content-col p {
+  animation: fadeInUp 0.45s ease-out both;
+  animation-delay: 0.2s;
+}
+.hero .content-col p:last-of-type {
+  animation-delay: 0.25s;
+}
+.hero .content-col .bio-closing {
+  animation: fadeInUp 0.45s ease-out both;
+  animation-delay: 0.3s;
+}
+
+// ---------------------------------------------------------------------------
+// Dog — pixel-art critter that wanders across the bottom of the page
+// Drawn as a single box-shadow "canvas"; frames are computed in assets/js/dog.js
+// ---------------------------------------------------------------------------
+
+$dog-px: 3px;
+$dog-grid-w: 24;
+$dog-grid-h: 13;
+
+.dog-track {
+  position: fixed;
+  bottom: 48px;
+  left: 0;
+  width: 100%;
+  height: $dog-px * $dog-grid-h + 16px;
+  // No overflow clipping: the CSS spec forces overflow-y to compute as
+  // "auto" (which still clips) whenever overflow-x is a clipping value, so
+  // "hidden x / visible y" doesn't actually let the speech bubble show
+  // above the track. JS already clamps the dog's horizontal position
+  // within the track, so clipping isn't needed for that either.
+  pointer-events: none;
+  z-index: 999;
+}
+
+// Moves as one unit (JS sets `left`); sized to the sprite's full footprint
+// so hovering anywhere over the (invisible) bounding box counts as a hover,
+// since the visible pixels are just a box-shadow and aren't hit-testable.
+.dog-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: $dog-px * $dog-grid-w;
+  height: $dog-px * $dog-grid-h + 10px;
+  pointer-events: auto;
+}
+
+.dog {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: $dog-px;
+  height: $dog-px;
+  background: transparent;
+  image-rendering: pixelated;
+  // box-shadow (the pixel grid) is painted by assets/js/dog.js
+}
+
+.dog-speech {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  margin-bottom: 6px;
+  transform: translate(-50%, 4px);
+  background: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  border: 1.5px solid var(--global-text-color);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+
+  &::after,
+  &::before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+  }
+  &::after {
+    border-top-color: var(--global-text-color);
+  }
+  &::before {
+    margin-top: -1.5px;
+    border-width: 4px;
+    border-top-color: var(--global-card-bg-color);
+  }
+}
+
+.dog-speech.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}

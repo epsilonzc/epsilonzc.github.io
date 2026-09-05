@@ -22,6 +22,14 @@
   url: https://neurips.cc/
   color: "#5e35b1"
 
+"COLM":
+  url: https://colmweb.org/
+  color: "#c62828"
+
+"CHIL":
+  url: https://www.chilconference.org/
+  color: "#2e7d32"
+
 "JBI":
   url: https://www.sciencedirect.com/journal/journal-of-biomedical-informatics
   color: "#ff8f00"

@@ -270,25 +270,56 @@ def distinct_deconfounding():
             for j in range(2):
                 ax.add_patch(Rectangle((x+.18+i*.3,1.43+j*.3),.19,.19,fc=slate if label=='Task' else coral,ec='none'))
         text(ax,x+.6,.96,label,11,slate,ha='center')
-    text(ax,8.02,1.7,'−',25,coral,ha='center')
-    text(ax,8,.4,'Weights · prompts\nBackdoor adjustment',9,slate,ha='center')
+    text(ax,8.02,1.7,r'$\setminus$',25,coral,ha='center')
+    # Equal branches present alternatives rather than a sequence of steps.
+    ax.add_patch(FancyBboxPatch((6.12,.08),3.72,.73,
+                 boxstyle='round,pad=0.02,rounding_size=.07',
+                 fc='#f5f7f9',ec='#aab6c0',lw=1))
+    text(ax,7.98,.66,'Adjustment options',9,slate,ha='center')
+    ax.plot([6.75,9.2],[.49,.49],color='#aab6c0',lw=.9)
+    ax.plot([7.98,7.98],[.53,.49],color='#aab6c0',lw=.9)
+    for x,label in [(6.75,'Weights'),(7.98,'Prompts'),(9.2,'Backdoor')]:
+        ax.plot([x,x],[.49,.4],color='#aab6c0',lw=.9)
+        ax.add_patch(FancyBboxPatch((x-.53,.14),1.06,.26,
+                     boxstyle='round,pad=0.02,rounding_size=.04',
+                     fc='white',ec='#aab6c0',lw=.8))
+        text(ax,x,.27,label,9,slate,ha='center')
     save(fig,'deconfounding')
 
 def distinct_clinical():
     fig,ax=canvas()
     teal,navy='#277d79','#344f62'
     text(ax,.4,2.8,'Probe',12,navy,fontweight='bold')
-    for i in range(5):
-        for j in range(3):
-            masked=(i,j) in [(1,1),(3,0),(4,2)]
-            ax.add_patch(Rectangle((.45+i*.42,1.12+j*.42),.33,.33,fc='#e7ecee' if masked else teal,ec='none',alpha=1 if masked else .45+.1*j))
-            if masked:
-                ax.plot([.5+i*.42,.73+i*.42],[1.17+j*.42,1.4+j*.42],color=navy,lw=1)
-    text(ax,1.8,.65,'Head ablation',10,navy,ha='center')
-    arrow(ax,(2.75,1.7),(3.25,1.7),navy)
-    text(ax,3.8,1.7,r'$\Delta\mathrm{PPL}$',18,navy,ha='center')
+    # Schematic counts illustrate the qualitative finding, not measured ratios.
+    for x,cols,rows,removed,label in [(.55,3,2,{(1,0)},'Smaller LM'),
+                                     (2.65,5,3,{(0,0),(1,0),(2,1),(3,1),(4,2),(1,2)},'Larger LM')]:
+        text(ax,x+cols*.27/2,2.4,label,10,navy,ha='center')
+        for i in range(cols):
+            for j in range(rows):
+                xx,yy=x+i*.27,1.38+j*.27
+                masked=(i,j) in removed
+                ax.add_patch(Rectangle((xx,yy),.22,.22,fc='#e7ecee' if masked else '#7faaa7',ec='none'))
+                if masked:
+                    ax.plot([xx+.03,xx+.19],[yy+.03,yy+.19],color=navy,lw=1.2)
+                    ax.plot([xx+.03,xx+.19],[yy+.19,yy+.03],color=navy,lw=1.2)
+    text(ax,2.05,1.75,'→',18,navy,ha='center')
+    text(ax,2.35,1.08,r'Equal $\Delta\mathrm{PPL}$',10,navy,ha='center')
+    # Small two-hemisphere brain silhouette with cortical folds.
+    from matplotlib.path import Path as MplPath
+    from matplotlib.patches import PathPatch
+    vertices=[(.88,.26),(.65,.2),(.51,.35),(.58,.48),(.43,.63),(.64,.83),(.79,.76),
+              (.87,.91),(1.05,.86),(1.09,.74),(1.29,.82),(1.43,.64),(1.34,.5),
+              (1.48,.31),(1.23,.19),(1.1,.27),(1.02,.2),(.94,.2),(.88,.26)]
+    codes=[MplPath.MOVETO]+[MplPath.CURVE3]*18
+    ax.add_patch(PathPatch(MplPath(vertices,codes),fc='#eaf5f2',ec=teal,lw=1.4))
+    ax.plot([.98,.96,.99],[.76,.52,.3],color=teal,lw=1)
+    ax.plot([.66,.8,.75],[.6,.57,.4],color=teal,lw=1)
+    ax.plot([1.25,1.12,1.2],[.62,.51,.37],color=teal,lw=1)
+    text(ax,2.95,.55,'Reserve analogy',10,navy,ha='center')
+    text(ax,4.35,2.83,'Schematic',8,GRAY,ha='right')
     ax.plot([4.65,4.65],[.45,2.85],color='#d6e3e2',lw=1)
-    text(ax,5.1,2.8,'Assess',12,teal,fontweight='bold')
+    text(ax,5.1,2.8,'Agent',12,teal,fontweight='bold')
+    text(ax,9.65,2.8,'Assess daily living quality',10,teal,ha='right')
     ax.add_patch(FancyBboxPatch((5.1,.42),4.55,2.05,boxstyle='round,pad=0,rounding_size=.15',fc='#eaf5f2',ec='none'))
     ax.add_patch(Circle((5.85,1.83),.2,fc=teal))
     ax.add_patch(FancyBboxPatch((5.49,1.06),.72,.48,boxstyle='round,pad=0,rounding_size=.18',fc=teal,ec='none'))
